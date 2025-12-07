@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus Defender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <div class="canvasWrapper">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div id="startScreen">
+                <h1>📐 CALCULUS DEFENDER 📐</h1>
+                <p>點擊畫面開始遊戲</p>
+                <p class="subtitle">用極限擊敗微積分怪物！</p>
+            </div>
+            
+            <div id="hud">
+                <div> 生命值: <span class="health" id="healthDisplay">100</span></div>
+                <div> 分數: <span id="scoreDisplay">0</span></div>
+                <div class="grade"> 成績: <span id="gradeDisplay">不及格</span></div>
+                <div> 速度: <span id="speedDisplay">1.0</span>x</div>
+            </div>
+            
+            <div id="gameOver">
+                <h1>遊戲結束</h1>
+                <div class="finalStats">
+                    <p>最終分數: <span id="finalScore">0</span></p>
+                    <p>成績評語: <span id="finalGrade" class="gradeText">不及格</span></p>
+                    <p>最終速度: <span id="finalSpeed">1.0</span>x</p>
+                </div>
+                <button onclick="restartGame()">重新開始</button>
+            </div>
+        </div>
+        
+        <div id="controls">
+            <button id="startBtn" onclick="startGame()"> Start</button>
+            <button id="pauseBtn" onclick="pauseGame()"> Pause</button>
+            <button id="resetBtn" onclick="resetGame()"> Reset</button>
+            <button id="speedUpBtn" onclick="speedUp()"> Speed+</button>
+            <button id="speedDownBtn" onclick="speedDown()"> Speed-</button>
+        </div>
+
+        <div id="infoPanel">
+            <h2> 微積分防禦戰</h2>
+            
+            <div class="controls">
+                <h3>操作方式</h3>
+                <div>← → 或 <kbd>A</kbd> <kbd>D</kbd> : 左右移動</div>
+                <div><kbd>空白鍵</kbd> : 發射極限彈</div>
+            </div>
+
+            <h3>遊戲說明</h3>
+            <div class="story">
+                <p>你是一個 <strong>x→0</strong> 的極限，正在面對來自各種微積分公式的攻擊。</p>
+                <p>用你的極限之力擊敗它們！每擊敗一個敵人得 1 分。</p>
+                <p>被敵人碰到會扣 25 點生命值，撐住別死！</p>
+            </div>
+
+            <div class="grades">
+                <h3>成績評分</h3>
+                <div> 0-59 分：不及格</div>
+                <div> 60-69 分：壓線飛過</div>
+                <div> 70-79 分：感覺不錯</div>
+                <div> 80-89 分：chin yang有保喔</div>
+                <div> 90+ 分：起飛了</div>
+            </div>
+
+            <h3>小提示</h3>
+            <div class="story">
+                <p> 子彈打中敵人會出現 <strong style="color: #22c55e;">✓</strong></p>
+                <p> 敵人撞到你會出現 <strong style="color: #dc2626;">✗</strong></p>
+                <p> 活得越久分數越高，加油！</p>
+            </div>
+
+            <div style="margin-top: 30px; text-align: center;">
+                <button id="cheatButton" onclick="cheatAddScore()">
+                     作弊按鈕 +10分
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f5f5f5;
+    font-family: 'Courier New', monospace;
+    padding: 20px;
+}
+
+#gameContainer {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+canvas {
+    border: 3px solid #333;
+    background: white;
+    display: block;
+}
+
+#startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 800px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+    border: 3px solid #333;
+}
+
+#startScreen h1 {
+    color: #2563eb;
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+    font-family: 'Courier New', monospace;
+}
+
+#startScreen p {
+    color: #333;
+    font-size: 20px;
+    animation: blink 1.5s infinite;
+}
+
+#startScreen .subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-top: 10px;
+    animation: none;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    z-index: 5;
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+}
+
+.health {
+    color: #dc2626;
+}
+
+#hud .grade {
+    color: #2563eb;
+    font-size: 18px;
+}
+
+#controls {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+
+#controls button {
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    background: white;
+    color: #333;
+    border: 2px solid #333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: all 0.2s;
+}
+
+#controls button:hover {
+    background: #333;
+    color: white;
+    transform: translateY(-2px);
+}
+
+#controls button:active {
+    transform: translateY(0);
+}
+
+#controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #e5e5e5;
+}
+
+#gameOver {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 800px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.95);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border: 3px solid #333;
+}
+
+#gameOver h1 {
+    color: #dc2626;
+    font-size: 60px;
+    margin-bottom: 20px;
+    font-family: 'Courier New', monospace;
+}
+
+#gameOver p {
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+#gameOver .finalStats {
+    background: #f8f8f8;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid #333;
+    margin-bottom: 30px;
+}
+
+#gameOver .finalStats p {
+    margin: 10px 0;
+}
+
+#gameOver .gradeText {
+    font-weight: bold;
+    color: #2563eb;
+    font-size: 28px;
+}
+
+#gameOver button {
+    padding: 15px 40px;
+    font-size: 20px;
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-family: 'Courier New', monospace;
+}
+
+#gameOver button:hover {
+    transform: scale(1.1);
+}
+
+/* 右側資訊區 */
+#infoPanel {
+    width: 350px;
+    background: white;
+    border: 3px solid #333;
+    padding: 30px;
+}
+
+#infoPanel h3 {
+    color: #333;
+    font-size: 20px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+#infoPanel .controls div {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+#infoPanel .controls kbd {
+    background: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+#infoPanel .story {
+    line-height: 1.8;
+    color: #333;
+    font-size: 15px;
+}
+
+#infoPanel .story p {
+    margin-bottom: 15px;
+}
+
+#infoPanel .grades div {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.canvasWrapper {
+    position: relative;
+}
+
+#cheatButton {
+    padding: 12px 24px;
+    font-size: 18px;
+    background: linear-gradient(to right, #f59e0b, #d97706);
+    color: white;
+    border: 3px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+#cheatButton:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #fbbf24, #f59e0b);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+#cheatButton:active {
+    transform: scale(0.95);
+}
